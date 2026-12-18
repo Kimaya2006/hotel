@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Room</title>
+</head>
+<body>
+
+    <h1>Add New Room</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>
+            Room Number:
+            <input type="number" name="room_number" required>
+        </p>
+
+        <p>
+            Room Type:
+            <select name="room_type" required>
+                <option value="Single">Single</option>
+                <option value="Double">Double</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Suite">Suite</option>
+            </select>
+        </p>
+
+        <p>
+            Price:
+            <input type="number" name="price" step="0.01" required>
+        </p>
+
+        <button type="submit">Save Room</button>
+    </form>
+
+    <a href="/rooms/">Back to Rooms</a>
+
+</body>
+</html>
